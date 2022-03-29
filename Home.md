@@ -1,7 +1,7 @@
 # **Bauction**
 ### Book + Auction
 - [프로젝트 소개](https://github.com/h-jjang/bauction)
-- [서비스 Architecture]
+- [서비스 Architecture](https://github.com/h-jjang/bauction/wiki/%5B%EC%84%9C%EB%B9%84%EC%8A%A4-Architecture%5D)
 
 ## **Business Rules**
 
