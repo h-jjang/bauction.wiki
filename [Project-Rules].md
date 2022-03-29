@@ -16,3 +16,8 @@
 - 모든 PR은 반드시 지정한 리뷰어에게 코드리뷰를 받아야만 합니다.
 - 리뷰어 중 1명 이상의 Approve 를 받아야 Merge pull request 를 할 수 있다.
 - commit 을 할 때마다 Jenkins CI가 자동으로 실행되며 단위테스트, 통합테스트에 모두 통과되어야 Merge pull request가 가능합니다. **(TODO)**
+
+
+## backend code convention
+google-java-format
+[intellij plugin을 활용하여 적용](https://plugins.jetbrains.com/plugin/8527-google-java-format)
