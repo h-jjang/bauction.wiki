@@ -5,7 +5,7 @@
 
 ## **Business Rules**
 
-- [Use-Case 목록]
+- [Use-Case 목록](https://github.com/h-jjang/bauction/wiki/Business-Rules#use-case-%EB%AA%A9%EB%A1%9D)
 - [Validation 목록]
 
 ## **Project Rules**
