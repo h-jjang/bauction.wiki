@@ -12,3 +12,4 @@
 
 - [Git 커밋 메시지 컨벤션](https://github.com/h-jjang/bauction/wiki/%5BProject-Rules%5D#git-commit-%EA%B7%9C%EC%B9%99)
 - [PR 규칙](https://github.com/h-jjang/bauction/wiki/%5BProject-Rules%5D#pr-%EA%B7%9C%EC%B9%99)
+- [backend code convention](https://plugins.jetbrains.com/plugin/8527-google-java-format)
