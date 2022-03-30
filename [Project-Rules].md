@@ -18,7 +18,7 @@
 - commit 을 할 때마다 Jenkins CI가 자동으로 실행되며 단위테스트, 통합테스트에 모두 통과되어야 Merge pull request가 가능합니다. **(TODO)**
 
 ## branch 규칙
-- - 새로운 기능 추가 시 **develop**을 기반로 **feature/#이슈번호_기능**의 브랜치명으로 생성 후 작업한다.
+- 새로운 기능 추가 시 **develop**을 기반로 **feature/#이슈번호_기능**의 브랜치명으로 생성 후 작업한다.
 - feature/#8_project_package_init 
 - (#8 -> 이슈 번호)
 - branch에서 띄어쓰기는 _(under Bar)로 통일한다.
