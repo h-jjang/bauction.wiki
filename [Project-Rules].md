@@ -26,3 +26,93 @@
 ## backend code convention
 google-java-format
 [intellij plugin을 활용하여 적용](https://plugins.jetbrains.com/plugin/8527-google-java-format)
+
+## 패키지 구조
+
+### 선택 1. 계층형
+
+```java
+**└── src
+    ├── main
+    │   ├── java
+    │   │   └── com.hjjang
+    │   │       ├── controller
+    │   │       ├── service
+    │   │       ├── repository
+    │   │       ├── util
+    │   │       ├── exception
+    │   │       └── infra
+    │   └── resources
+    │       ├── application-dev.yml
+    │       ├── application-local.yml
+    │       ├── application-prod.yml
+    │       └── application.yml**
+```
+
+### ✅선택 2. 도메인형 🎉🎉🎉
+
+```java
+**└── src
+    ├── main
+    │   ├── java
+    │   │   └── com.hjjang
+    │   │       ├── domain
+    │   │       │   ├── user
+    │   │       │   │   ├── controller
+    │   │       │   │   ├── service
+    │   │       │   │   ├── repository
+    │   │       │   │   ├── entity
+    │   │       │   │   ├── dto
+    │   │       │   │   └── exception
+    │   │       │   ├── chatting
+    │   │       │   │   ├── controller
+    │   │       │   │   ├── service
+    │   │       │   │   ├── repository
+    │   │       │   │   ├── entity
+    │   │       │   │   ├── dto
+    │   │       │   └────── exception
+    │   │       ├── global
+    │   │       │   ├── common
+    │   │       │   │   ├── ResultResponse.java
+    │   │       │   │   └── ResultCode.java
+    │   │       │   ├── config
+    │   │       │   │   └── securitConfig.java
+    │   │       │   ├── error
+    │   │       │   │   ├── ErrorResponse.java
+    │   │       │   │   ├── GlobalExceptionHandler.java
+    │   │       │   │   ├── ErrorCode.java
+    │   │       │   │   └── exception
+    │   │       │   │       ├── BusinessException.java
+    │   │       │   │       ├── EntityNotFoundException.java
+    │   │       │   │       └── InvalidValueException.java
+    │   │       │   └── util
+    │   │       └── infra
+    │   │           └── aws
+    │   └── resources
+    │       ├── application-dev.yml
+    │       ├── application-local.yml
+    │       ├── application-prod.yml
+    │       └── application.yml**
+```
+
+### 2안 선택
+
+### 이유
+
+- 프로젝트 규모가 커지면 1안의 경우 파일이 많이 쌓이게 되어 관리가 어려워진다.
+- 1안은 규모가 아주 작은 프로젝트일 때 사용하면 편하다고 생각된다.
+- 향후 MSA의 전환 가능성을 고려하였을 때도 도메인 별로 묶여 있는 게 도움이 됨
+- 도메인 주도 개발, ORM, 객체지향 프로그래밍 등에서 더 적합하다.(트랜드인거 같다)
+
+## 패키지 구조 설명
+
+- 크게 `domain`, `common`, `infra`로 나눠서 관리한다.
+- **`domain`은 해당 도메인에 관련된 패키지를 관리한다.**
+- `**global`은 여러 도메인에 공통으로 사용되는 class를 관리한다.**
+    - `common` : 공통으로 사용되는 Value 객체들로 구성됩니다. 페이징 처리를 위한 Request, 공통된 응답을 주는 Response 객체들이 있습니다.
+    - `config` : 스프링 각종 설정들로 구성됩니다.
+    - `error` : 예외 핸들링을 담당하는 클래스로 구성됩니다. [Exception Guide](https://github.com/cheese10yun/spring-guide/blob/master/docs/exception-guide.md)에서 설명했던 코드들이 있습니다.
+    - `util` : 유틸성 클래스들이 위치합니다.
+- `**infra` 는 외부와 관련된 서비스 파일을 관리한다.**
+    - ex) AWS S3 관련 service
+- **`application.yml`는 dev , local, prod, 공통 application.yml로 나눠서 관리한다.**
