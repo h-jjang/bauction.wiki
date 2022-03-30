@@ -10,6 +10,7 @@
 
 ## PR 규칙
 - 새로운 기능 추가 시 **develop**을 기반로 **[#이슈번호] 추가한 기능**의 브랜치명으로 생성 후 작업한다.
+- pr 제목 ex) [#8] front, backend 프로젝트 초기화
 - 현재 개발 진행 중이라면 In Progress 라벨.
 - 코드리뷰가 필요한 경우 Asking for Review 라벨.
 - 리뷰 후 리팩토링이 필요하다면 추가로 refactoring 라벨.
